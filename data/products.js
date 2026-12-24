@@ -1,5 +1,6 @@
-// Product catalogue. Every price, spec and photo comes from the IndiaMART listings at
+// Product catalogue. Prices, specs and photos come from the IndiaMART listings at
 // https://www.indiamart.com/anbiotech/ - edit here, then run `npm run build`.
+// Exceptions: getein-1150 and yumizen-g600 use the manufacturers' brochures and prices set by A N Biotech.
 //
 // images: number of photos in assets/products, named <slug>-<n>.jpg and <slug>-<n>-t.jpg
 // price:  null shows "Price on request"
@@ -9,7 +10,7 @@ const categories = [
   { id: 'immunoassay', name: 'Immunoassay and ELISA', image: 'maglumi-800-1' },
   { id: 'hematology', name: 'Hematology and ESR', image: 'yumizen-h500-1' },
   { id: 'biochemistry', name: 'Biochemistry and electrolytes', image: 'labmate-biochemistry-1' },
-  { id: 'point-of-care', name: 'Point-of-care testing', image: 'finecare-hba1c-2' },
+  { id: 'point-of-care', name: 'Point-of-care testing', image: 'getein-1150-1' },
   {
     id: 'reagents',
     name: 'Reagents',
@@ -432,30 +433,44 @@ const products = [
 
   // Point-of-care testing
   {
-    slug: 'finecare-hba1c',
-    name: 'Wondfo Finecare HbA1c Analyzer',
+    slug: 'getein-1150',
+    name: 'Getein 1150 Immunofluorescence Quantitative Analyzer',
     category: 'point-of-care',
-    brand: 'Finecare',
-    price: '₹80,000',
+    brand: 'Getein',
+    price: '₹35,000',
     unit: 'unit',
-    images: 2,
-    summary: 'Portable fluorescence analyzer for quantitative testing. Runs HbA1c and a range of cardiac, infection, tumor, renal and hormone markers on one instrument.',
+    images: 1,
+    summary: 'Hand-held 400 g immunofluorescence analyzer for bedside testing. Runs 60+ test items, including HbA1c, cardiac, thyroid, inflammation, renal, fertility and tumor markers, with results in 3-15 minutes.',
     specs: [
-      ['Brand', 'Finecare'],
-      ['Application', 'Hospital'],
-      ['Weight', '8 kg'],
-      ['Size', '408 x 390 x 230 mm'],
-      ['Data storage', '1,000 test reports, including test curves'],
-      ['Cardiovascular', 'NT-proBNP, cTnI, Myo, CK-MB, H-FABP, BNP'],
-      ['Infection', 'PCT, CRP, hsCRP, SAA'],
-      ['Tumor', 'AFP, PSA, CEA'],
-      ['Renal', 'MAU, Cys-C, NGAL, β2-MG'],
-      ['Hormone', 'T3, T4, TSH, Vitamin D, Progesterone, LH, FSH'],
-      ['Coagulation', 'D-Dimer']
+      ['Brand', 'Getein'],
+      ['Model', 'Getein 1150'],
+      ['Sample type', 'Serum, plasma, whole blood, capillary blood, urine'],
+      ['Sample volume', '10-200 µL, depending on the assay'],
+      ['Time to result', '3-15 minutes'],
+      ['Incubation', 'Constant 37 °C'],
+      ['Display', '5 inch LCD touch screen, 720 x 1280'],
+      ['Data storage', 'Nearly 50,000 results'],
+      ['Repeatability', 'CV ≤ 2% within 100-15,000 mV'],
+      ['Connectivity', 'USB Type-C, Wi-Fi, 4G'],
+      ['Battery', 'Rechargeable lithium-ion, 3,700 mAh, 8+ hours of operation'],
+      ['Working environment', '10-35 °C, up to 70% relative humidity'],
+      ['Size', '186 L x 80 W x 54 H mm'],
+      ['Weight', '400 g'],
+      ['Cardiac', 'cTnI, hs-cTnI, TnT, CK-MB, BNP, NT-proBNP, H-FABP, ST2'],
+      ['Coagulation', 'D-Dimer'],
+      ['Diabetes', 'HbA1c'],
+      ['Thyroid', 'TSH, T3, T4, fT3, fT4'],
+      ['Inflammation', 'hs-CRP+CRP, PCT, SAA, IL-6, Calprotectin'],
+      ['Renal', 'CysC, mAlb, β2-MG, NGAL'],
+      ['Fertility', 'HCG+β, LH, FSH, AMH, PRL, Progesterone, Estradiol, Testosterone'],
+      ['Tumor', 'tPSA, fPSA, AFP, CEA, CA125, CA19-9, CA15-3'],
+      ['Vitamins', '25-OH-VD, Folate, Vitamin B12']
     ],
     features: [
-      'HbA1c test is IFCC and NGSP certified',
-      'No sample or reagent preparation before testing'
+      'HbA1c test is NGSP and IFCC certified',
+      'Android system with software updates',
+      'Built-in QR code scanner',
+      'Optional external thermal printer with Bluetooth connection'
     ]
   },
   {
@@ -487,24 +502,37 @@ const products = [
     ]
   },
   {
-    slug: 'urit-50',
-    name: 'URIT 50 Urine Analyzer',
+    slug: 'yumizen-g600',
+    name: 'Horiba Yumizen G600 Coagulation Analyzer',
     category: 'point-of-care',
-    brand: 'URIT',
-    price: '₹45,000',
+    brand: 'Horiba',
+    price: '₹6,50,000',
     unit: 'piece',
-    images: 2,
-    summary: 'Semi-automatic bench-top urine analyzer with a 60-second reaction time and storage for 5,000 results.',
+    images: 1,
+    summary: 'Fully automated hemostasis analyzer with random access. Runs up to 90 PT samples per hour on 6 detection channels.',
     specs: [
-      ['Model', 'URIT 50'],
-      ['Operation', 'Semi-automatic'],
-      ['Measuring wavelengths', '3 LED: 550, 620 and 720 nm'],
-      ['Reaction time', '60 seconds'],
-      ['Memory', '5,000 results'],
-      ['Display', 'LCD'],
-      ['Size', '290 x 200 x 100 mm'],
-      ['Weight', '2 kg'],
-      ['Power', '12 V DC, 4 A adaptor']
+      ['Brand', 'Horiba'],
+      ['Model', 'Yumizen G600'],
+      ['Operation', 'Fully automated, random access'],
+      ['Throughput', 'PT: 90 samples per hour'],
+      ['Screening tests', 'PT, APTT, Fibrinogen, TT'],
+      ['Factors', 'II, V, VII, X, VIII, IX, XI, XII'],
+      ['Other tests', 'D-Dimer, ATIII, Lupus Anticoagulant'],
+      ['Detection', 'Clotting 660 nm (nephelometry), turbidimetric 575 nm, chromogenic 405 nm'],
+      ['Detection channels', '6'],
+      ['Light source', 'LED'],
+      ['Sample positions', '14, with STAT facility'],
+      ['Reagent positions', '12'],
+      ['Cuvettes', '63 per plate, one plate at a time'],
+      ['Sample volume', '5-200 µL'],
+      ['Calibration', 'Automatic'],
+      ['Analysis modes', 'Routine, rerun, redilution'],
+      ['Display', '8 inch colour LCD touch screen'],
+      ['Data storage', '1,50,000 results'],
+      ['Ports', '6 x USB'],
+      ['Power', '100-240 V, 50/60 Hz, 300 VA'],
+      ['Size', '415 L x 426 W x 431 H mm'],
+      ['Weight', '25 kg']
     ],
     features: []
   },
@@ -670,17 +698,16 @@ const products = [
   }
 ];
 
-// Every IndiaMART listing (checked 1 Nov 2026) and the product that carries it: [listing name, listed price, slug].
+// IndiaMART listings (checked 1 Nov 2026) and the product that carries each: [listing name, listed price, slug].
+// Left out: the Fine Care HbA1c, Blood Gas and Urit 50 listings, whose products are no longer on this site.
 // The names also feed the catalogue search, and the build fails if a slug or price stops matching.
 const listings = [
-  ['Fine Care Blood HbA1c Analyzer', '₹80,000', 'finecare-hba1c'],
   ['Maglumi X3 Fully Automatic Immunoassay Analyzer', '₹17,00,000', 'maglumi-x3'],
   ['Maglumi 600 Fully Automatic Immunoassay Analyzer', '₹8,00,000', 'maglumi-600'],
   ['YUMIZEN H 2500/1500 Hematology Analyzer', '₹60,00,000', 'yumizen-h2500'],
   ['Yumizen H500 CT Hematology Analyzer', '₹8,00,000', 'yumizen-h500'],
   ['Micros 60 Hematology Analyzer', '₹3,30,000', 'micros-60'],
   ['Blood Coagulation Analyzer', '₹80,000', 'yumizen-g100'],
-  ['Urit 50 Urine Analyzer', '₹45,000', 'urit-50'],
   ['ST-200 Pro Electrolyte Analyzer', '₹1,50,000', 'st-200-pro'],
   ['Labmate Biochemistry Analyzer', '₹1,25,000', 'labmate-biochemistry'],
   ['Maglumi 1000 Fully Automated Immunoassay Analyzer', '₹13,00,000', 'maglumi-1000'],
@@ -695,7 +722,6 @@ const listings = [
   ['Electric Isolation/ Quarantine Beds', '₹1,08,000', 'isolation-bed-electric'],
   ['Manual Isolation/ Quarantine Bed', '₹60,000', 'isolation-bed-manual'],
   ['Fully Automated Biochemistry Analyzer', '₹5,00,000', 'fully-automatic-biochemistry'],
-  ['Blood Gas Analyzer', '₹80,000', 'finecare-hba1c'],
   ['ICU Electric Hospital Bed', '₹1,08,000', 'icu-electric-bed'],
   ['Automatic ICU Bed', '₹15,500', 'automatic-icu-bed'],
   ['Blood Cell Counter', '₹3,30,000', 'micros-es60-counter'],

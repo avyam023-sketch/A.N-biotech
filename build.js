@@ -9,19 +9,19 @@ const site = {
   proprietor: 'Rohit Marwaha',
   address: ['Cabin No. F-3, SCO-270, Sector 14', 'Panchkula 134119, Haryana'],
   iec: 'ANYPM3939R',
-  mobile: { label: '+91 98720 30862', tel: '+919872030862' },
+  mobile: { label: '+91 98884 94324', tel: '+919888494324' },
   phones: [
     { label: '+91 80478 24098', tel: '+918047824098' },
     { label: '+91 80489 60076', tel: '+918048960076' }
   ],
-  whatsapp: '919872030862',
+  whatsapp: '919888494324',
   indiamart: 'https://www.indiamart.com/anbiotech/',
   trustseal: 'https://www.indiamart.com/anbiotech/trustseal/',
   maps: 'https://www.google.com/maps/search/?api=1&query=SCO-270%2C%20Sector%2014%2C%20Panchkula%20134119'
 };
 
-const brands = ['Horiba', 'Snibe', 'Mindray', 'Finecare', 'Labmate', 'Erba', 'Sensa Core', 'Diamond', 'URIT', 'Swarnraj', 'Nanofog'];
-const featured = ['maglumi-800', 'yumizen-h500', 'labmate-biochemistry', 'st-200-pro', 'finecare-hba1c', 'icu-electric-bed', 'ot-table', 'led-ot-light'];
+const brands = ['Horiba', 'Snibe', 'Mindray', 'Getein', 'Labmate', 'Erba', 'Sensa Core', 'Diamond', 'Swarnraj', 'Nanofog'];
+const featured = ['maglumi-800', 'yumizen-h500', 'labmate-biochemistry', 'st-200-pro', 'getein-1150', 'icu-electric-bed', 'ot-table', 'led-ot-light'];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]));
