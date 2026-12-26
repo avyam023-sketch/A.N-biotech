@@ -1,6 +1,7 @@
 // Product catalogue. Prices, specs and photos come from the IndiaMART listings at
 // https://www.indiamart.com/anbiotech/ - edit here, then run `npm run build`.
 // Exceptions: getein-1150 and yumizen-g600 use the manufacturers' brochures and prices set by A N Biotech.
+// horiba-yumizen-kits, getein-poct-kits and maglumi-kits use photos from A N Biotech and what is printed on the packs.
 //
 // images: number of photos in assets/products, named <slug>-<n>.jpg and <slug>-<n>-t.jpg
 // price:  null shows "Price on request"
@@ -538,6 +539,63 @@ const products = [
   },
 
   // Reagents
+  {
+    slug: 'horiba-yumizen-kits',
+    name: 'Horiba Yumizen Kits',
+    category: 'reagents',
+    brand: 'Horiba',
+    price: null,
+    unit: 'kit',
+    images: 1,
+    summary: 'Horiba Yumizen CS clinical chemistry reagent kits, including uric acid, albumin, urea/BUN, creatinine and total protein. Tell us the test and pack size you need.',
+    specs: [
+      ['Brand', 'Horiba'],
+      ['Range', 'Yumizen CS clinical chemistry reagents'],
+      ['Uric Acid', '90 mL'],
+      ['Albumin', '180 mL'],
+      ['Urea / BUN (UV)', '125 mL'],
+      ['Creatinine (Jaffe)', '165 mL'],
+      ['Protein - Total', '180 mL'],
+      ['Use', 'In vitro diagnostic use only']
+    ],
+    features: []
+  },
+  {
+    slug: 'getein-poct-kits',
+    name: 'Getein POCT Kits',
+    category: 'reagents',
+    brand: 'Getein',
+    price: null,
+    unit: 'kit',
+    images: 1,
+    summary: 'Getein fast test kits for point-of-care immunofluorescence testing. The photo shows the fT3 kit. Tell us the test and your analyzer model, and we will confirm the matching kit.',
+    specs: [
+      ['Brand', 'Getein'],
+      ['Method', 'Immunofluorescence assay'],
+      ['Kit shown', 'fT3 Fast Test Kit, REF IF3067'],
+      ['Pack shown', '25 tests, individually packed'],
+      ['Use', 'In vitro diagnostic use']
+    ],
+    features: []
+  },
+  {
+    slug: 'maglumi-kits',
+    name: 'Maglumi Kits and Consumables',
+    category: 'reagents',
+    brand: 'Snibe',
+    price: null,
+    unit: 'kit',
+    images: 1,
+    summary: 'Snibe Maglumi CLIA reagent kits and consumables for Maglumi immunoassay analyzers. Tell us the test and your analyzer model.',
+    specs: [
+      ['Brand', 'Snibe'],
+      ['Range', 'Maglumi'],
+      ['Method', 'Chemiluminescence immunoassay (CLIA)'],
+      ['Kits shown', '25-OH Vitamin D, T4, T3, FT3, TSH, Vitamin B12'],
+      ['Use', 'In vitro diagnostic use']
+    ],
+    features: []
+  },
   {
     slug: 'abx-minidil-lmg',
     name: 'Horiba ABX Minidil LMG Reagent',

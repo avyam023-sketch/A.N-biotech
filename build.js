@@ -10,10 +10,7 @@ const site = {
   address: ['Cabin No. F-3, SCO-270, Sector 14', 'Panchkula 134119, Haryana'],
   iec: 'ANYPM3939R',
   mobile: { label: '+91 98884 94324', tel: '+919888494324' },
-  phones: [
-    { label: '+91 80478 24098', tel: '+918047824098' },
-    { label: '+91 80489 60076', tel: '+918048960076' }
-  ],
+  callOnly: { label: '+91 89689 91790', tel: '+918968991790' },
   whatsapp: '919888494324',
   indiamart: 'https://www.indiamart.com/anbiotech/',
   trustseal: 'https://www.indiamart.com/anbiotech/trustseal/',
@@ -95,6 +92,7 @@ ${extraHead}</head>
   </nav>
   <p class="mobile-menu-contact">
     <a href="tel:${site.mobile.tel}">${site.mobile.label}</a><br>
+    <a href="tel:${site.callOnly.tel}">${site.callOnly.label}</a><br>
     ${site.address.join('<br>')}
   </p>
 </div>
@@ -117,7 +115,7 @@ ${body}
       <p class="footer-heading">Contact</p>
       <ul>
         <li><a href="tel:${site.mobile.tel}">${site.mobile.label}</a></li>
-        ${site.phones.map((p) => `<li><a href="tel:${p.tel}">${p.label}</a></li>`).join('\n        ')}
+        <li><a href="tel:${site.callOnly.tel}">${site.callOnly.label}</a></li>
         <li><a href="https://wa.me/${site.whatsapp}">WhatsApp</a></li>
         <li><a href="${site.indiamart}" rel="noopener">IndiaMART profile</a></li>
       </ul>
@@ -182,7 +180,7 @@ function homePage() {
 
   return layout({
     title: 'A N Biotech | Laboratory analyzers and hospital equipment, Panchkula',
-    description: `A N Biotech, Panchkula: hematology, biochemistry, immunoassay and electrolyte analyzers, reagents, hospital beds and operation theatre equipment, with installation, warranty and AMC. ${products.length} products with listed prices.`,
+    description: `A N Biotech, Panchkula: hematology, biochemistry, immunoassay and electrolyte analyzers, reagents, hospital beds and operation theatre equipment, with installation, warranty and AMC. ${products.length} products.`,
     current: 'home',
     extraHead: `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n`,
     extraScripts: '<script src="js/hero-model.js"></script>\n',
@@ -220,7 +218,7 @@ function homePage() {
   ${tiles}
   <a class="tile tile-all" href="products.html">
     <span class="tile-name">All products</span>
-    <span class="tile-count">${products.length} products with listed prices</span>
+    <span class="tile-count">${plural(products.length)}</span>
   </a>
     </div>
   </div>
@@ -305,8 +303,8 @@ function homePage() {
     <div>
       <h3>Call or message</h3>
       <p>
-        ${site.proprietor}: <a href="tel:${site.mobile.tel}">${site.mobile.label}</a><br>
-        Office: <a href="tel:${site.phones[0].tel}">${site.phones[0].label}</a>, <a href="tel:${site.phones[1].tel}">${site.phones[1].label}</a>
+        ${site.proprietor}: <a href="tel:${site.mobile.tel}">${site.mobile.label}</a> (call or WhatsApp)<br>
+        Second number: <a href="tel:${site.callOnly.tel}">${site.callOnly.label}</a> (calls only)
       </p>
       <p class="actions">
         <a class="btn btn-primary" href="enquiry.html">Send an enquiry</a>
@@ -332,7 +330,7 @@ function productsPage() {
 
   return layout({
     title: 'Products | A N Biotech, Panchkula',
-    description: `${products.length} laboratory analyzers, reagents, hospital beds and operation theatre products from A N Biotech, Panchkula, with listed prices.`,
+    description: `${products.length} laboratory analyzers, reagents, hospital beds and operation theatre products from A N Biotech, Panchkula.`,
     current: 'products',
     body: `<div class="wrap page-head" data-intro>
   <h1>Products</h1>
@@ -390,7 +388,7 @@ function productPage(p) {
         <a class="btn btn-primary" href="${whatsappLink(message)}">Enquire on WhatsApp</a>
         ${addButton(p, root)}
       </p>
-      <p class="call-line">Or call ${site.proprietor}: <a href="tel:${site.mobile.tel}">${site.mobile.label}</a></p>
+      <p class="call-line">Or call: <a href="tel:${site.mobile.tel}">${site.mobile.label}</a> or <a href="tel:${site.callOnly.tel}">${site.callOnly.label}</a></p>
       ${hasServices(p) ? '<p class="service-line">Installation, warranty and AMC available. Your quotation states the terms.</p>' : ''}
     </div>
   </div>
