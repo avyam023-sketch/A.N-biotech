@@ -23,8 +23,14 @@ To preview at http://localhost:3000:
 npm start
 ```
 
-The live site is at https://avyam023-sketch.github.io/A.N-biotech/ and is served from the `gh-pages` branch. To publish, commit your changes and push to both branches:
+The live site is at https://an-biotech.com/, hosted on Netlify (project `keen-elf-c80258`). The domain and its email are managed at Hostinger. To publish, run the build, then make a zip of the public files:
 
 ```bash
-git push origin main main:gh-pages
+/c/Windows/System32/tar.exe -a -c -f ../an-biotech-site.zip index.html products.html enquiry.html 404.html robots.txt sitemap.xml css js assets products
 ```
+
+Drop the zip on the project page in Netlify and keep that page open until it says the site is live. Leaving early cancels the publish.
+
+An older copy is at https://avyam023-sketch.github.io/A.N-biotech/, served from the `gh-pages` branch.
+
+Search keywords are in `build.js` (`categoryKeywords`). The build also writes `sitemap.xml` and `robots.txt`. The site is verified in Google Search Console through a TXT record at Hostinger, so keep that record.

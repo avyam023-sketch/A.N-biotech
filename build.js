@@ -4,6 +4,7 @@ const path = require('path');
 const { categories, products, listings } = require('./data/products');
 
 const site = {
+  url: 'https://an-biotech.com/',
   name: 'A N Biotech',
   tagline: 'exploring the excellence',
   proprietor: 'Rohit Marwaha',
@@ -29,12 +30,27 @@ const searchText = (p) => [p.name, p.brand, ...listings.filter((l) => l[2] === p
 const hasServices = (p) => p.category !== 'reagents';
 const generalMessage = 'Hello, I would like to enquire about your laboratory equipment.';
 
+// Search phrases for each category, used in the keywords tag. Google itself ranks on titles and visible text.
+const baseKeywords = ['A N Biotech', 'AN Biotech Panchkula', 'laboratory equipment supplier Panchkula', 'medical equipment supplier Panchkula', 'diagnostic equipment Haryana'];
+const categoryKeywords = {
+  immunoassay: ['immunoassay analyzer', 'CLIA analyzer', 'chemiluminescence analyzer', 'Maglumi analyzer price', 'ELISA reader'],
+  hematology: ['hematology analyzer', 'blood cell counter', 'CBC machine price', '3 part cell counter', '5 part hematology analyzer', 'ESR analyzer'],
+  biochemistry: ['biochemistry analyzer', 'semi auto biochemistry analyzer price', 'electrolyte analyzer', 'clinical chemistry analyzer'],
+  'point-of-care': ['POCT analyzer', 'point of care testing', 'HbA1c analyzer', 'immunofluorescence analyzer', 'coagulation analyzer', 'PT INR machine'],
+  reagents: ['laboratory reagents supplier', 'Horiba reagents', 'Maglumi kits', 'Getein test kits', 'biochemistry reagent kits'],
+  beds: ['hospital bed supplier', 'ICU bed price', 'electric hospital bed', 'bedside locker'],
+  'operation-theatre': ['OT table price', 'operation theatre light', 'LED OT light', 'fogging machine for hospital']
+};
+// Netlify serves pages without .html and rewrites links to match, so search engines get that form too.
+const abs = (p) => site.url + p.replace(/\.html(?=#|$)/, '');
+const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
+
 const markSvg = (cls) => `<svg class="${cls}" viewBox="0 0 230 212" aria-hidden="true"><path class="mark-dark" d="M28 96C24 124 62 158 112 160c44 2 88-10 102-34 2 12-14 32-44 40-62 16-146-14-142-70z"/><path class="mark-main" d="M28 96c28-22 78-30 128-14l10 24C118 88 70 86 28 96z"/><path class="mark-main" d="M104 4c44 12 88 50 92 100 3 40-16 78-44 104 15-30 22-66 12-100-9-32-30-72-60-104z"/><circle class="mark-main" cx="112" cy="50" r="23"/><circle class="mark-light" cx="112" cy="154" r="13"/></svg>`;
 
 // Runs before first paint so animated content starts hidden. Without motion.js the page shows normally after the timeout.
 const motionBootstrap = `(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;d.classList.add('motion');try{if(sessionStorage.getItem('an-wipe')){sessionStorage.removeItem('an-wipe');d.classList.add('wipe-in')}}catch(e){}setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('motion','wipe-in')},2500)})(document.documentElement)`;
 
-function layout({ root = '', title, description, current, body, extraHead = '', extraScripts = '', message = generalMessage }) {
+function layout({ root = '', path: pagePath, title, description, keywords = [], image = 'assets/products/maglumi-800-1.jpg', noindex = false, current, body, extraHead = '', extraScripts = '', message = generalMessage }) {
   const nav = [
     ['products.html', 'Products', 'products'],
     ['index.html#services', 'Services', 'services'],
@@ -48,6 +64,15 @@ function layout({ root = '', title, description, current, body, extraHead = '', 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="keywords" content="${esc([...new Set([...keywords, ...baseKeywords])].join(', '))}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${abs(pagePath)}">`}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${site.name}">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${abs(image)}">
+${noindex ? '' : `<meta property="og:url" content="${abs(pagePath)}">\n`}<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="${root}assets/logo-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -164,7 +189,10 @@ function homePage() {
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    name: 'AN Biotech',
+    name: site.name,
+    alternateName: 'AN Biotech',
+    url: site.url,
+    image: abs('assets/products/maglumi-800-1.jpg'),
     founder: site.proprietor,
     foundingDate: '2016',
     telephone: site.mobile.tel,
@@ -179,10 +207,12 @@ function homePage() {
   };
 
   return layout({
-    title: 'A N Biotech | Laboratory analyzers and hospital equipment, Panchkula',
+    path: '',
+    keywords: Object.values(categoryKeywords).flatMap((k) => k.slice(0, 2)),
+    title: 'A N Biotech | Lab analyzers and hospital equipment supplier, Panchkula',
     description: `A N Biotech, Panchkula: hematology, biochemistry, immunoassay and electrolyte analyzers, reagents, hospital beds and operation theatre equipment, with installation, warranty and AMC. ${products.length} products.`,
     current: 'home',
-    extraHead: `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n`,
+    extraHead: jsonLd(ld),
     extraScripts: '<script src="js/hero-model.js"></script>\n',
     body: `<section class="hero" data-hero>
   <div class="hero-model" aria-hidden="true"><canvas data-hero-model></canvas></div>
@@ -329,8 +359,10 @@ function productsPage() {
   }).join('\n  ');
 
   return layout({
-    title: 'Products | A N Biotech, Panchkula',
-    description: `${products.length} laboratory analyzers, reagents, hospital beds and operation theatre products from A N Biotech, Panchkula.`,
+    path: 'products.html',
+    keywords: Object.values(categoryKeywords).flat(),
+    title: 'Lab analyzers, reagents and hospital equipment prices | A N Biotech, Panchkula',
+    description: `Prices for hematology, biochemistry, immunoassay, coagulation and electrolyte analyzers, reagents, hospital beds and OT equipment. ${products.length} products from A N Biotech, Panchkula.`,
     current: 'products',
     body: `<div class="wrap page-head" data-intro>
   <h1>Products</h1>
@@ -353,6 +385,33 @@ function productsPage() {
   });
 }
 
+// Google only accepts Product data that carries an offer, so items priced on request get breadcrumbs alone.
+function productLd(p, category) {
+  const crumbs = [['Products', 'products.html'], [category.name, `products.html#${category.id}`], [p.name, `products/${p.slug}.html`]];
+  const graph = [{
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(url) }))
+  }];
+  if (p.price) {
+    graph.push({
+      '@type': 'Product',
+      name: p.name,
+      description: p.summary,
+      image: Array.from({ length: p.images }, (_, i) => abs(`assets/products/${p.slug}-${i + 1}.jpg`)),
+      brand: { '@type': 'Brand', name: p.brand },
+      category: category.name,
+      offers: {
+        '@type': 'Offer',
+        url: abs(`products/${p.slug}.html`),
+        priceCurrency: 'INR',
+        price: p.price.replace(/[^0-9]/g, ''),
+        seller: { '@type': 'Organization', name: site.name }
+      }
+    });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
 function productPage(p) {
   const category = categories.find((c) => c.id === p.category);
   const root = '../';
@@ -362,7 +421,11 @@ function productPage(p) {
 
   return layout({
     root,
-    title: `${p.name} | A N Biotech, Panchkula`,
+    path: `products/${p.slug}.html`,
+    image: `assets/products/${p.slug}-1.jpg`,
+    keywords: [p.name, `${p.name} price`, p.brand, ...listings.filter((l) => l[2] === p.slug).map((l) => l[0]), ...categoryKeywords[p.category]],
+    extraHead: jsonLd(productLd(p, category)),
+    title: `${p.name}${p.price ? ' price' : ''} | A N Biotech, Panchkula`,
     description: `${p.name}${p.price ? `, ${p.price} per ${p.unit}` : ''}. ${p.summary}`,
     current: 'products',
     message,
@@ -420,6 +483,7 @@ function productPage(p) {
 
 function enquiryPage() {
   return layout({
+    path: 'enquiry.html',
     title: 'Enquiry list | A N Biotech, Panchkula',
     description: 'Send A N Biotech your product list and requirements for a quotation.',
     current: 'enquiry',
@@ -449,6 +513,25 @@ function enquiryPage() {
   });
 }
 
+function notFoundPage() {
+  return layout({
+    root: '/',
+    noindex: true,
+    title: 'Page not found | A N Biotech',
+    description: 'This page does not exist.',
+    body: `<div class="wrap page-head">
+  <h1>Page not found</h1>
+  <p>This page does not exist or the product is no longer listed. <a href="/products.html">See all products</a> or <a href="/enquiry.html">send us an enquiry</a>.</p>
+</div>`
+  });
+}
+
+const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['', 'products.html', 'enquiry.html', ...products.map((p) => `products/${p.slug}.html`)].map((u) => `  <url><loc>${abs(u)}</loc></url>`).join('\n')}
+</urlset>
+`;
+
 const write = (file, html) => {
   fs.mkdirSync(path.dirname(path.join(__dirname, file)), { recursive: true });
   fs.writeFileSync(path.join(__dirname, file), html);
@@ -472,5 +555,8 @@ fs.rmSync(path.join(__dirname, 'products'), { recursive: true, force: true });
 write('index.html', homePage());
 write('products.html', productsPage());
 write('enquiry.html', enquiryPage());
+write('404.html', notFoundPage());
+write('sitemap.xml', sitemap());
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
 products.forEach((p) => write(`products/${p.slug}.html`, productPage(p)));
 console.log(`Built ${products.length} product pages.`);
