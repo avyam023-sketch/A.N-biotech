@@ -307,7 +307,8 @@ input, textarea {
 .site-footer li { margin-bottom: 4px; }
 .footer-base { padding-top: 14px; padding-bottom: 18px; border-top: 1px solid rgba(255, 255, 255, 0.2); font-size: 13px; }
 
-.wa-float { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #1da851; color: #fff; box-shadow: 0 2px 10px rgba(16, 48, 79, 0.3); transition: background-color 0.2s, transform 0.2s; }
+/* Raised to clear the "Powered by Netlify" badge in the bottom right corner */
+.wa-float { position: fixed; right: 20px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #1da851; color: #fff; box-shadow: 0 2px 10px rgba(16, 48, 79, 0.3); transition: background-color 0.2s, transform 0.2s; }
 .wa-float:hover { background: #178a42; color: #fff; transform: scale(1.06); }
 .wa-float svg { width: 30px; height: 30px; }
 
@@ -364,5 +365,5 @@ input, textarea {
   .enquiry-item { grid-template-columns: 56px 1fr; }
   .enquiry-item img { width: 56px; height: 48px; }
   .enquiry-controls { grid-column: 2; }
-  .wa-float { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 52px; height: 52px; }
+  .wa-float { right: 14px; bottom: calc(72px + env(safe-area-inset-bottom)); width: 52px; height: 52px; }
 }
