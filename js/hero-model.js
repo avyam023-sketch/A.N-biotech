@@ -203,9 +203,9 @@
     q[0] /= length; q[1] /= length; q[2] /= length; q[3] /= length;
   }
 
-  var redCount = isSmall ? 30 : 74;
-  var whiteCount = isSmall ? 2 : 5;
-  var plateletCount = isSmall ? 10 : 22;
+  var redCount = isSmall ? 18 : 74;
+  var whiteCount = isSmall ? 1 : 5;
+  var plateletCount = isSmall ? 7 : 22;
 
   var cells = [];
   var i;
@@ -280,7 +280,7 @@
     canvas.height = Math.round(height * pixelRatio);
     gl.viewport(0, 0, canvas.width, canvas.height);
     aspect = width / height;
-    sizeScale = Math.max(0.45, Math.min(1, aspect / 1.6));
+    sizeScale = Math.max(isSmall ? 0.6 : 0.45, Math.min(1, aspect / 1.6));
     // Setting a canvas's size wipes it, so redraw straight away rather than flash empty.
     step(0);
   }

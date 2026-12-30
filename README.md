@@ -10,6 +10,7 @@ Static website for A N Biotech, Panchkula. The HTML files are generated, so edit
 | Scroll animations and page transitions | `js/motion.js` (GSAP and ScrollTrigger are in `js/vendor/`) |
 | The 3D blood cells in the home page hero | `js/hero-model.js` |
 | Photos | `assets/products/` (`<slug>-<n>.jpg` and a `<slug>-<n>-t.jpg` thumbnail) |
+| Award photo and icon | `assets/about/`, `favicon.ico` and `assets/favicon*` |
 
 After editing, regenerate the pages:
 
@@ -26,7 +27,7 @@ npm start
 The live site is at https://an-biotech.com/, hosted on Netlify (project `keen-elf-c80258`). The domain and its email are managed at Hostinger. To publish, run the build, then make a zip of the public files:
 
 ```bash
-/c/Windows/System32/tar.exe -a -c -f ../an-biotech-site.zip index.html products.html enquiry.html 404.html robots.txt sitemap.xml css js assets products
+/c/Windows/System32/tar.exe -a -c -f ../an-biotech-site.zip index.html products.html enquiry.html 404.html favicon.ico robots.txt sitemap.xml css js assets products
 ```
 
 Drop the zip on the project page in Netlify and keep that page open until it says the site is live. Leaving early cancels the publish.

@@ -219,6 +219,11 @@ p { margin: 0 0 14px; }
 .about-lead { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 500; line-height: 1.4; }
 
 .about-grid, .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.award { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: 40px; margin: 40px 0 0; }
+.award img { width: 100%; }
+.award figcaption span { display: block; color: var(--muted); }
+.award .award-year { color: var(--blue); font-size: clamp(3rem, 7vw, 5.4rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.award .award-title { margin: 10px 0 6px; color: var(--ink); font-size: 1.45rem; font-weight: 700; line-height: 1.25; }
 address { font-style: normal; margin-bottom: 14px; }
 
 .facts { width: 100%; border-collapse: collapse; background: var(--white); font-size: 15px; }
@@ -342,7 +347,13 @@ input, textarea {
   .mobile-menu .count { font-size: 13px; letter-spacing: 0; }
   .mobile-menu-contact { margin: 0; }
   .mobile-menu-contact a { color: #fff; font-size: 1.15rem; font-weight: 600; text-decoration: none; }
-  .hero-model canvas { -webkit-mask-image: none; mask-image: none; opacity: 0.42; }
+  /* One clear screen: cells stay faint behind the text and show fully in the open space below it.
+     The category list is left out because the category tiles come straight after. */
+  .hero { min-height: 100vh; min-height: 100svh; }
+  .hero-intro { padding-bottom: 170px; }
+  .hero-reel { display: none; }
+  .hero-model canvas { -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 55%, #000 88%); mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 55%, #000 88%); }
+  .award { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 28px; }
   .about-grid, .contact-grid, .product, .product-details, .enquiry, .services { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -352,6 +363,11 @@ input, textarea {
 
 @media (max-width: 520px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
+  .js .hero-intro { padding-top: calc(var(--header-height) + 32px); }
+  .hero-title { font-size: min(10.6vw, 14vh); line-height: 1.06; }
+  .hero-text { font-size: 1.05rem; }
+  /* Leaves room for the floating WhatsApp button on short screens */
+  .hero .actions { padding-right: 62px; }
   .brand-mark { width: 42px; height: 38px; }
   .brand-name { font-size: 21px; }
   .main-nav { flex-wrap: wrap; gap: 4px 16px; font-size: 15px; }

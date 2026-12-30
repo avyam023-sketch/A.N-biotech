@@ -10,6 +10,7 @@ const site = {
   proprietor: 'Rohit Marwaha',
   address: ['Cabin No. F-3, SCO-270, Sector 14', 'Panchkula 134119, Haryana'],
   iec: 'ANYPM3939R',
+  award: { title: 'Best Distributor, Punjab', year: '2018' },
   mobile: { label: '+91 98884 94324', tel: '+919888494324' },
   callOnly: { label: '+91 89689 91790', tel: '+918968991790' },
   whatsapp: '919888494324',
@@ -73,7 +74,11 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${abs(image)}">
 ${noindex ? '' : `<meta property="og:url" content="${abs(pagePath)}">\n`}<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="${root}assets/logo-mark.svg">
+<link rel="icon" href="${root}favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" sizes="any" href="${root}assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="${root}assets/favicon-96.png">
+<link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
+<meta name="theme-color" content="#143b62">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap">
@@ -193,7 +198,9 @@ function homePage() {
     alternateName: 'AN Biotech',
     url: site.url,
     image: abs('assets/products/maglumi-800-1.jpg'),
-    founder: site.proprietor,
+    logo: abs('assets/favicon-96.png'),
+    award: `${site.award.title} (${site.award.year})`,
+    founder: { '@type': 'Person', name: site.proprietor },
     foundingDate: '2016',
     telephone: site.mobile.tel,
     address: {
@@ -208,7 +215,7 @@ function homePage() {
 
   return layout({
     path: '',
-    keywords: Object.values(categoryKeywords).flatMap((k) => k.slice(0, 2)),
+    keywords: [...Object.values(categoryKeywords).flatMap((k) => k.slice(0, 2)), site.proprietor, 'best medical equipment distributor Punjab'],
     title: 'A N Biotech | Lab analyzers and hospital equipment supplier, Panchkula',
     description: `A N Biotech, Panchkula: hematology, biochemistry, immunoassay and electrolyte analyzers, reagents, hospital beds and operation theatre equipment, with installation, warranty and AMC. ${products.length} products.`,
     current: 'home',
@@ -309,6 +316,7 @@ function homePage() {
       <tbody>
         <tr><th scope="row">Established</th><td>2016</td></tr>
         <tr><th scope="row">Proprietor</th><td>${site.proprietor}</td></tr>
+        <tr><th scope="row">Award</th><td>${site.award.title} (${site.award.year})</td></tr>
         <tr><th scope="row">Business</th><td>Wholesale trader, distributor and retailer</td></tr>
         <tr><th scope="row">Services</th><td>Installation, warranty and AMC</td></tr>
         <tr><th scope="row">Legal status</th><td>Proprietorship</td></tr>
@@ -317,6 +325,16 @@ function homePage() {
         <tr><th scope="row">Shipment</th><td>By road</td></tr>
       </tbody>
     </table>
+  </div>
+  <div class="wrap">
+    <figure class="award">
+      <img src="assets/about/award-2018.jpg" srcset="assets/about/award-2018-t.jpg 760w, assets/about/award-2018.jpg 1270w" sizes="(max-width: 820px) 100vw, 680px" width="1270" height="853" alt="${site.proprietor} being presented with the ${site.award.title} award in ${site.award.year}" loading="lazy">
+      <figcaption>
+        <span class="award-year">${site.award.year}</span>
+        <span class="award-title">${site.award.title}</span>
+        <span>Awarded to our proprietor, ${site.proprietor}.</span>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
